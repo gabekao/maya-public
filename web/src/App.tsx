@@ -5885,19 +5885,23 @@ function BehaviorPanel({
         </div>
         <div className="feature-card">
           <span className="eyebrow">Cognitive routing</span>
-          <strong>{status.cognition.router.method}</strong>
+          <strong>
+            {status.brain.provider === "mock"
+              ? "Mock conversation provider"
+              : "Selected conversation provider"}
+          </strong>
           <p>
-            Ordinary text and local voice conversation go directly to GLM. The local
-            planner still selects direct, adaptive, or deliberate cognition
+            Conversations use the selected provider, or the mock provider in demo
+            mode. The local planner selects direct, adaptive, or deliberate cognition
             without making an extra provider-routing call.
           </p>
           <small>
-            DeepSeek {status.cognition.fastPath.model}:{" "}
+            Optional DeepSeek gateway ({status.cognition.fastPath.model}):{" "}
             {status.cognition.fastPath.configured
-              ? "configured but dormant"
+              ? "configured; explicit opt-in required"
               : "not configured"}
-            . The retained gateway requires explicit non-conversation opt-in and
-            receives no ordinary conversational identity, memory, or history.
+            . This gateway is separate from selecting DeepSeek as the conversation
+            provider.
           </small>
         </div>
         <div className="feature-card">

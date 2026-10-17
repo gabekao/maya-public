@@ -7,9 +7,7 @@ Status: portfolio snapshot; active development is paused.
 
 Test environment: Windows, Python 3.12.11, and Node.js 24.8.0.
 
-- Backend: 409 tests verified. The full run passed 408 and exposed one simulated
-  provider fixture left in mock mode. After correcting that fixture, all 22 tests
-  in the affected voice suite and public-demo suite passed on rerun.
+- Backend: all 409 tests passed against a fresh clone of the published repository.
 - Optional voice sidecar: 139 tests passed with simulated providers and transports.
 - Frontend: 51 tests passed; production build passed.
 - Frontend dependency audit: no known vulnerabilities reported by `npm audit`
@@ -22,6 +20,8 @@ Test environment: Windows, Python 3.12.11, and Node.js 24.8.0.
   events and stored turns; the UI labels the simulation and disables hosted-search claims.
 - Isolation checks: dedicated configuration and state, empty identity seed, and
   no automatic legacy import.
+- Offline-runtime check: fresh startup, status endpoints, mock conversation, and
+  shutdown completed with network connections prohibited and zero connection attempts.
 - Artifact and secret review covered selected files and Git content. See the
   [release audit](docs/PUBLIC_RELEASE_AUDIT.md) for scope and scanner limits.
 
