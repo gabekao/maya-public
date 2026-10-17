@@ -1,0 +1,74 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://maya.local/schemas/voice-profile.schema.json",
+  "title": "Maya Provider-Neutral Voice Profile",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schemaVersion",
+    "profileId",
+    "version",
+    "status",
+    "brief",
+    "providerBinding"
+  ],
+  "properties": {
+    "$schema": {
+      "type": "string"
+    },
+    "schemaVersion": {
+      "const": "1.0.0"
+    },
+    "profileId": {
+      "type": "string"
+    },
+    "version": {
+      "type": "string"
+    },
+    "status": {
+      "enum": [
+        "designing",
+        "auditioning",
+        "active",
+        "retired"
+      ]
+    },
+    "brief": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "presentation",
+        "register",
+        "accent",
+        "pace",
+        "qualities"
+      ],
+      "properties": {
+        "presentation": {
+          "type": "string"
+        },
+        "register": {
+          "type": "string"
+        },
+        "accent": {
+          "type": "string"
+        },
+        "pace": {
+          "type": "string"
+        },
+        "qualities": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    "providerBinding": {
+      "type": [
+        "object",
+        "null"
+      ]
+    }
+  }
+}

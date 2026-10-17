@@ -1,0 +1,111 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://maya.local/schemas/historical-source.schema.json",
+  "title": "Maya Historical Source Manifest",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schemaVersion",
+    "sourceId",
+    "batchId",
+    "kind",
+    "title",
+    "contentSha256",
+    "lifecycle",
+    "retention",
+    "consentScopes",
+    "importedAt"
+  ],
+  "properties": {
+    "$schema": {
+      "type": "string"
+    },
+    "schemaVersion": {
+      "const": "1.0.0"
+    },
+    "sourceId": {
+      "type": "string",
+      "minLength": 1
+    },
+    "batchId": {
+      "type": "string",
+      "minLength": 1
+    },
+    "kind": {
+      "enum": [
+        "conversation_json",
+        "jsonl",
+        "markdown",
+        "text",
+        "legacy_memory_log"
+      ]
+    },
+    "title": {
+      "type": "string",
+      "minLength": 1
+    },
+    "contentSha256": {
+      "type": "string",
+      "pattern": "^[a-f0-9]{64}$"
+    },
+    "lifecycle": {
+      "enum": [
+        "quarantined",
+        "classified",
+        "active",
+        "soft_deleted",
+        "purged"
+      ]
+    },
+    "retention": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "mode",
+        "expiresAt"
+      ],
+      "properties": {
+        "mode": {
+          "enum": [
+            "maya_controlled",
+            "fixed",
+            "indefinite"
+          ]
+        },
+        "expiresAt": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "format": "date-time"
+        }
+      }
+    },
+    "consentScopes": {
+      "type": "array",
+      "items": {
+        "enum": [
+          "store",
+          "retrieve",
+          "external_prompt",
+          "self_revision_evidence",
+          "behavioral_dataset"
+        ]
+      },
+      "uniqueItems": true
+    },
+    "importedAt": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "participants": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "metadata": {
+      "type": "object"
+    }
+  }
+}

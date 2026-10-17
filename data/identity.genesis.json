@@ -1,0 +1,21 @@
+{
+  "$schema": "../schemas/identity.schema.json",
+  "schemaVersion": "1.0.0",
+  "identityId": "demo-assistant",
+  "version": "1.0.0",
+  "lifecycle": "incomplete_seed",
+  "parentVersion": null,
+  "authority": {
+    "mode": "maya_autonomous",
+    "activation": "next_session_after_validation"
+  },
+  "facets": [],
+  "sourceRefs": [
+    "synthetic:public-demo"
+  ],
+  "changeRationale": "Empty synthetic identity for the public demonstration. No personal traits or history.",
+  "voiceProfileRef": null,
+  "extensions": {
+    "synthetic": true
+  }
+}

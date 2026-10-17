@@ -1,0 +1,15 @@
+{
+  "$schema": "../schemas/voice-profile.schema.json",
+  "schemaVersion": "1.0.0",
+  "profileId": "demo-voice",
+  "version": "0.1.0",
+  "status": "designing",
+  "brief": {
+    "presentation": "Unspecified demo voice",
+    "register": "Unspecified",
+    "accent": "Unspecified",
+    "pace": "Unspecified",
+    "qualities": []
+  },
+  "providerBinding": null
+}

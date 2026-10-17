@@ -1,0 +1,45 @@
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.ruff_cache/
+.venv/
+node_modules/
+dist/
+build/
+*.egg-info/
+*.tsbuildinfo
+.env
+.env.*
+!.env.example
+*.db
+*.db-*
+*.sqlite*
+*.jsonl
+*.wav
+*.mp3
+*.flac
+*.ogg
+*.mp4
+*.png
+*.jpg
+*.jpeg
+*.pkf
+*.pem
+*.key
+*.pfx
+*.zip
+*.tar*
+.maya-artifacts/
+.maya-runtime/
+.codex/
+.playwright-mcp/
+models/
+exports/
+captures/
+recordings/
+private/
+/memory logs.json
+/identity schema.json
+/behavioral exemplars.json
+*.local.txt
+*.local.json

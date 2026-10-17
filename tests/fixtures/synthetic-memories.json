@@ -1,0 +1,58 @@
+{
+  "memoryLogs": [
+    {
+      "coreMemory": "Synthetic catalog item 1: the demonstration library labels shelf 1 with color blue.",
+      "state": "active",
+      "confidence": 0.7,
+      "source": "synthetic:test-fixture"
+    },
+    {
+      "coreMemory": "Synthetic catalog item 2: the demonstration library labels shelf 2 with color blue.",
+      "state": "active",
+      "confidence": 0.7,
+      "source": "synthetic:test-fixture"
+    },
+    {
+      "coreMemory": "Synthetic catalog item 3: the demonstration library labels shelf 3 with color blue.",
+      "state": "active",
+      "confidence": 0.7,
+      "source": "synthetic:test-fixture"
+    },
+    {
+      "coreMemory": "Synthetic catalog item 4: the demonstration library labels shelf 4 with color blue.",
+      "state": "active",
+      "confidence": 0.7,
+      "source": "synthetic:test-fixture"
+    },
+    {
+      "coreMemory": "Synthetic catalog item 5: the demonstration library labels shelf 5 with color blue.",
+      "state": "active",
+      "confidence": 0.7,
+      "source": "synthetic:test-fixture"
+    },
+    {
+      "coreMemory": "Synthetic catalog item 6: the demonstration library labels shelf 6 with color blue.",
+      "state": "active",
+      "confidence": 0.7,
+      "source": "synthetic:test-fixture"
+    },
+    {
+      "coreMemory": "Synthetic catalog item 7: the demonstration library labels shelf 7 with color blue.",
+      "state": "active",
+      "confidence": 0.7,
+      "source": "synthetic:test-fixture"
+    },
+    {
+      "coreMemory": "Synthetic catalog item 8: the demonstration library labels shelf 8 with color blue.",
+      "state": "active",
+      "confidence": 0.7,
+      "source": "synthetic:test-fixture"
+    },
+    {
+      "coreMemory": "Synthetic catalog item 9: the demonstration library labels shelf 9 with color blue.",
+      "state": "active",
+      "confidence": 0.7,
+      "source": "synthetic:test-fixture"
+    }
+  ]
+}
