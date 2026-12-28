@@ -8,6 +8,10 @@ and a reviewable graph of entities and relationships.
 runs locally with mock providers, an empty configuration seed, and zero memories.
 See [REVIEW.md](REVIEW.md) for verification results and release limits.
 
+![Maya's memory graph with the Garden project selected and its linked memories listed](docs/screenshots/memory-graph.png)
+
+*The memory graph. All screenshots use made-up sample data.*
+
 ## What the code demonstrates
 
 - Streamed conversations, durable sessions, cancellation, and reconnectable jobs.
@@ -21,6 +25,16 @@ See [REVIEW.md](REVIEW.md) for verification results and release limits.
 Dataset export infrastructure does not imply a trained model or completed model
 benchmark. Voice tests use simulated transports; they do not establish microphone,
 GPU, or remote-host compatibility on another computer.
+
+## Screenshots
+
+Clicking around the memory graph, then narrowing it to one person:
+
+![Selecting memories in the graph and focusing on one person's connections](docs/screenshots/memory-graph.gif)
+
+A conversation. The replies here are scripted, since the demo runs without a model:
+
+![A two-question conversation about planning a garden](docs/screenshots/conversation.png)
 
 ## Run the offline demo
 

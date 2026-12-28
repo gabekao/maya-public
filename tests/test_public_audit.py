@@ -55,6 +55,23 @@ def test_audit_rejects_database_sidecars_and_binary_content(candidate):
     assert any("forbidden private/generated artifact" in error for error in errors)
     assert any("binary content" in error for error in errors)
 
+    # Only real images inside docs/screenshots are allowed.
+    (candidate / "scratch.db-wal").unlink()
+    png = b"\x89PNG\r\n\x1a\n" + bytes([0, 255])
+    screenshots = candidate / "docs" / "screenshots"
+    screenshots.mkdir(parents=True)
+    (screenshots / "demo.png").write_bytes(png)
+    git(candidate, "add", "--all")
+    assert AUDIT(candidate, emit=False) == []
+    (screenshots / "fake.png").write_bytes(b"not an image" + bytes([0]))
+    (candidate / "elsewhere.png").write_bytes(png)
+    (screenshots / "leak.png").write_bytes(png + b"AKIA" + b"A" * 16)
+    git(candidate, "add", "--all")
+    errors = AUDIT(candidate, emit=False)
+    assert not any("demo.png" in error for error in errors)
+    for name in ("fake.png", "elsewhere.png", "leak.png"):
+        assert any(name in error for error in errors)
+
 
 @pytest.mark.parametrize("name", [
     ".ENV", "Private/note.txt", "RECORDINGS/note.txt",

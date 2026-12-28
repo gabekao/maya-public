@@ -1015,9 +1015,9 @@
   font-size: 10px;
 }
 
-.graph-node .graph-node-hit,
-.graph-node.selected .graph-node-hit,
-.graph-node:focus .graph-node-hit {
+.graph-node circle.graph-node-hit,
+.graph-node.selected circle.graph-node-hit,
+.graph-node:focus circle.graph-node-hit {
   fill: transparent;
   stroke: transparent;
   filter: none;

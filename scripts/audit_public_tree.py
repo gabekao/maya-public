@@ -18,6 +18,12 @@ FORBIDDEN_SUFFIXES = {
     ".flac", ".ogg", ".pkf", ".pem", ".key", ".pfx", ".zip", ".pyc",
     ".png", ".jpg", ".jpeg", ".gif", ".webp",
 }
+# Reviewed README images. Every other image or binary stays forbidden.
+SCREENSHOT_DIR = "docs/screenshots"
+SCREENSHOT_SIGNATURES = {
+    ".png": (b"\x89PNG\r\n\x1a\n",),
+    ".gif": (b"GIF87a", b"GIF89a"),
+}
 FORBIDDEN_NAMES = {"memory logs.json", "identity schema.json", "behavioral exemplars.json"}
 SECRET_PATTERNS = {
     "private key": re.compile(r"-----BEGIN (?:RSA |EC |OPENSSH )?PRIVATE KEY-----"),
@@ -67,18 +73,23 @@ def audit(root: Path = ROOT, *, revision: str | None = None,
         if mode not in {"100644", "100755"}:
             errors.append(f"{name}: symlink, submodule, or conflicted entry")
             continue
-        if (normalized_parts & FORBIDDEN_PARTS or path.suffix.lower() in FORBIDDEN_SUFFIXES
+        raw = git(root, "cat-file", "blob", blob)
+        screenshot = str(path.parent) == SCREENSHOT_DIR and raw.startswith(
+            SCREENSHOT_SIGNATURES.get(path.suffix, ())
+        )
+        if (normalized_parts & FORBIDDEN_PARTS
+                or path.suffix.lower() in FORBIDDEN_SUFFIXES and not screenshot
                 or normalized_name in FORBIDDEN_NAMES or ".local." in normalized_name
                 or re.search(r"\.(?:db|sqlite3?)(?:-|\.)", path.name, re.I)
                 or normalized_name.startswith(".env") and normalized_name != ".env.example"):
             errors.append(f"{name}: forbidden private/generated artifact")
-        raw = git(root, "cat-file", "blob", blob)
         try:
-            text = raw.decode("utf-8")
+            # Image bytes become separators, so embedded text still meets the secret patterns.
+            text = raw.decode("ascii", "replace") if screenshot else raw.decode("utf-8")
         except UnicodeDecodeError:
             errors.append(f"{name}: unreviewed binary")
             continue
-        if "\0" in text:
+        if "\0" in text and not screenshot:
             errors.append(f"{name}: binary content in a text file")
         for label, pattern in SECRET_PATTERNS.items():
             if pattern.search(text):

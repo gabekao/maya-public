@@ -23,6 +23,7 @@ build/
 *.png
 *.jpg
 *.jpeg
+!docs/screenshots/*.png
 *.pkf
 *.pem
 *.key

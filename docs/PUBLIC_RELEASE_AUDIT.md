@@ -14,6 +14,7 @@ Real user data, conversation exports, recordings, credentials, databases,
 provider captures, local environment files, model weights, and operational logs
 are excluded. Example infrastructure addresses use reserved documentation ranges.
 The repository has independently initialized history.
+Images in `docs/screenshots` show synthetic memories and scripted replies.
 
 ## Review and checks
 
