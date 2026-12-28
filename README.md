@@ -8,6 +8,9 @@ and a reviewable graph of entities and relationships.
 runs locally with mock providers, an empty configuration seed, and zero memories.
 See [REVIEW.md](REVIEW.md) for verification results and release limits.
 
+Built by [gabekao](https://github.com/gabekao). This is a cleaned-up public copy, so the
+commit history starts at its release.
+
 ## What the code demonstrates
 
 - Streamed conversations, durable sessions, cancellation, and reconnectable jobs.
